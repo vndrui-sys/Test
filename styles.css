@@ -1,0 +1,52 @@
+:root {
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --line: #dce2ee;
+  --text: #263247;
+  --subtext: #5b6881;
+  --accent: #2f6fed;
+  --danger: #e14b4b;
+  --warn-bg: #fff3d6;
+  --warn-border: #f4cf72;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
+header { padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--panel); }
+header h1 { margin: 0; }
+header p { margin: 6px 0 0; color: var(--subtext); }
+.layout { padding: 16px; display: grid; gap: 16px; grid-template-columns: minmax(320px, 1fr) minmax(560px, 2fr); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-height: 70vh; }
+.panel-header { margin-bottom: 12px; }
+.panel h2 { margin: 0; font-size: 1.2rem; }
+.inline-form, .task-tools { display: flex; gap: 8px; margin-bottom: 10px; }
+input, button { font: inherit; }
+.inline-form input, .schedule-toolbar input, .task-tools input { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.task-tools input { flex: 1; }
+button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.task-tree { margin-top: 8px; }
+.task-item-wrapper { margin-left: 12px; border-left: 2px solid #ebeff7; padding-left: 10px; }
+.task-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; }
+.task-main { display: flex; align-items: center; gap: 8px; }
+.toggle-btn { border: none; background: transparent; padding: 0; width: 20px; }
+.task-label { font-weight: 600; }
+.task-actions { display: flex; gap: 6px; }
+.delete-task-btn, .remove-scheduled { color: var(--danger); }
+.match { background: #e6f0ff; border-radius: 4px; padding: 0 4px; }
+.schedule-toolbar { display: flex; align-items: end; gap: 12px; margin-bottom: 12px; }
+.schedule-layout { display: grid; grid-template-columns: 240px 1fr; gap: 12px; }
+.task-pool { border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fafcff; }
+.task-pool h3 { margin: 0 0 8px; }
+.hint { margin: 0 0 10px; color: var(--subtext); font-size: 0.9rem; }
+.draggable-task, .scheduled-task { border: 1px solid #cad5ec; background: #fff; border-radius: 6px; padding: 7px 8px; margin-bottom: 8px; }
+.draggable-task, .scheduled-task { cursor: grab; }
+.schedule-grid { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.time-slot { border-top: 1px solid var(--line); min-height: 66px; display: grid; grid-template-columns: 72px 1fr; }
+.time-slot:first-child { border-top: 0; }
+.time-label { border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--subtext); font-size: 0.9rem; background: #fafcff; }
+.time-content { padding: 6px; }
+.time-content.drop-target { background: #eef4ff; }
+.time-content.overbooked { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 6px; }
+.scheduled-task { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.remove-scheduled { border: none; background: transparent; padding: 0; cursor: pointer; }
+@media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } .schedule-layout { grid-template-columns: 1fr; } }

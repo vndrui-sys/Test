@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>任务与日程管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>任务与日程管理</h1>
+      <p>任务拆解、拖拽排期、冲突可视化</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="task-view-title">
+        <div class="panel-header">
+          <h2 id="task-view-title">任务视角</h2>
+        </div>
+        <form id="new-task-form" class="inline-form">
+          <input id="new-task-input" type="text" placeholder="输入任务名称..." required />
+          <button type="submit">新建任务</button>
+        </form>
+
+        <div class="task-tools">
+          <input id="task-search" type="search" placeholder="搜索任务..." />
+          <button id="expand-all-btn" type="button">全部展开</button>
+          <button id="collapse-all-btn" type="button">全部收起</button>
+        </div>
+
+        <div id="task-tree" class="task-tree" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="schedule-title">
+        <div class="panel-header">
+          <h2 id="schedule-title">日程管理</h2>
+        </div>
+        <div class="schedule-toolbar">
+          <label>
+            查看日期
+            <input id="schedule-date" type="date" />
+          </label>
+          <button id="today-btn" type="button">今天</button>
+          <button id="clear-day-btn" type="button">清空当日排期</button>
+        </div>
+
+        <div class="schedule-layout">
+          <aside class="task-pool">
+            <h3>任务池（可拖拽）</h3>
+            <p class="hint">拖拽到右侧时段，或在时段间二次拖拽调整。</p>
+            <div id="task-pool-list" class="task-pool-list"></div>
+          </aside>
+
+          <div id="schedule-grid" class="schedule-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="task-item-template">
+      <div class="task-item-wrapper">
+        <div class="task-item">
+          <div class="task-main">
+            <button type="button" class="toggle-btn">▾</button>
+            <span class="task-label"></span>
+          </div>
+          <div class="task-actions">
+            <button type="button" class="add-subtask-btn">+ 子任务</button>
+            <button type="button" class="rename-task-btn">重命名</button>
+            <button type="button" class="delete-task-btn">删除</button>
+          </div>
+        </div>
+        <div class="subtask-list"></div>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
